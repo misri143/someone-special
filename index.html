@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Special Card</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+.card{
+    width:90%;
+    max-width:420px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(15px);
+    border-radius:30px;
+    padding:35px 25px;
+    text-align:center;
+    color:white;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+    animation:cardShow 1.5s ease;
+    position:relative;
+}
+
+@keyframes cardShow{
+    from{
+        opacity:0;
+        transform:translateY(80px) scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.heart{
+    font-size:55px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.2);
+    }
+}
+
+h1{
+    margin:15px 0;
+    font-size:32px;
+}
+
+.message{
+    font-size:17px;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.highlight{
+    color:#fff200;
+    font-weight:bold;
+}
+
+.spotify{
+    width:100%;
+    height:80px;
+    border-radius:15px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff5e78;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px white;
+}
+
+/* Floating hearts */
+.floating-heart{
+    position:absolute;
+    color:white;
+    font-size:25px;
+    animation:float 8s linear infinite;
+    opacity:.7;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) rotate(0);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+@media(max-width:500px){
+    h1{
+        font-size:26px;
+    }
+
+    .message{
+        font-size:15px;
+    }
+
+    .card{
+        padding:30px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">❤️</div>
+
+    <h1>jiyaa</h1>
+
+    <p class="message">
+        Your presence made me feel 
+        <span class="highlight">unique</span>.
+        <br><br>
+        Somehow, when you are around,
+        ordinary moments become beautiful.
+        Your smile brings peace, your words bring happiness,
+        and your presence feels like a special gift.
+        <br><br>
+        Thank you for being the wonderful person you are.
+    </p>
+
+    <div class="spotify">
+        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7eQl3Yqv35ioqUfveKHitE?utm_source=generator&si=f5c0b11a88c54210" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        
+    </div>
+
+    <button onclick="showLove()">
+        Open My Heart 💖
+    </button>
+
+</div>
+
+
+<script>
+
+function showLove(){
+    alert("You are not just special... you are unforgettable ❤️");
+}
+
+
+// Create floating hearts
+
+function createHeart(){
+
+    let heart=document.createElement("div");
+
+    heart.className="floating-heart";
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    heart.style.fontSize=(15+Math.random()*30)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
